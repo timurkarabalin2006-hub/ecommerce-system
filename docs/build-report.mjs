@@ -227,7 +227,7 @@ const html = `<!DOCTYPE html>
   <p>
     The deployment architecture consists of three logical execution nodes: the <strong>Client Workstation</strong>
     (running the browser-based test console or automated REST clients), the <strong>Node.js v22 Application Server</strong>
-    listening on port <code>3000</code>, and the <strong>MongoDB 8.2 Database Server</strong> listening on port <code>27017</code>.
+    listening on port <code>3000</code>, and the <strong>MongoDB Atlas Cloud Database (M0 Cluster)</strong> accessed over TLS via <code>mongodb+srv://</code>.
   </p>
   <div class="diagram-box">${umlSvg}</div>
 

@@ -1,17 +1,16 @@
 # E-Commerce Web Service (Assignment 2)
 
-Node.js + Express + MongoDB RESTful web service with a lightweight HTML/JS API testing interface.
+Node.js + Express + MongoDB Atlas RESTful web service with a lightweight HTML/JS API testing interface.
 
 ## Prerequisites
 - Node.js v18+ (tested on v22.19.0)
-- MongoDB Server (local `mongod.exe` or service on port `27017`)
+- `.env` configured with `MONGODB_URI` pointing to MongoDB Atlas
 
 ## Quick Start
 
-1. **Start MongoDB** (if the Windows service is not running):
+1. **Install dependencies** (if not already installed):
    ```powershell
-   mkdir data\db -Force
-   & "C:\Program Files\MongoDB\Server\8.2\bin\mongod.exe" --dbpath .\data\db --port 27017
+   npm install
    ```
 2. **Start the Node.js server**:
    ```powershell
