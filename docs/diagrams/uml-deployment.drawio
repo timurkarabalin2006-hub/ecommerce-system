@@ -1,51 +1,51 @@
-<mxfile host="app.diagrams.net" modified="2026-12-01T12:05:00.000Z" agent="draw.io" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" modified="2026-12-01T12:40:00.000Z" agent="draw.io" version="24.7.17" type="device">
   <diagram id="uml-deployment" name="UML Deployment Diagram">
-    <mxGraphModel dx="1100" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="520" math="0" shadow="0">
+    <mxGraphModel dx="1100" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="500" math="0" shadow="0" background="#141414">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
         <!-- Node 1: Client Workstation -->
-        <mxCell id="node-client" value="&lt;&lt;device&gt;&gt;&#xa;&lt;b&gt;Client Workstation&lt;/b&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=16;verticalAlign=top;align=center;fillColor=#f8fafc;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="40" y="60" width="240" height="360" as="geometry" />
+        <mxCell id="node-client" value="&lt;&lt;device&gt;&gt;&#xa;&lt;b&gt;Client Workstation&lt;/b&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.2;darkOpacity2=0.3;size=16;verticalAlign=top;align=center;fillColor=#222222;strokeColor=#d4d4d8;fontColor=#ffffff;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="55" width="240" height="360" as="geometry" />
         </mxCell>
-        <mxCell id="art-browser" value="&lt;&lt;artifact&gt;&gt;&#xa;&lt;b&gt;Web Browser UI&lt;/b&gt;&#xa;public/index.html&#xa;public/app.js (Fetch API)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="65" y="140" width="180" height="90" as="geometry" />
+        <mxCell id="art-browser" value="&lt;&lt;artifact&gt;&gt;&#xa;&lt;b&gt;Web Browser UI&lt;/b&gt;&#xa;public/index.html&#xa;public/app.js (Fetch API)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1a1a1a;strokeColor=#a1a1aa;fontColor=#f4f4f5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="65" y="135" width="180" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="art-tests" value="&lt;&lt;artifact&gt;&gt;&#xa;&lt;b&gt;REST API Test Client&lt;/b&gt;&#xa;tests/api-test.mjs&#xa;curl / Postman" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="65" y="270" width="180" height="90" as="geometry" />
+        <mxCell id="art-tests" value="&lt;&lt;artifact&gt;&gt;&#xa;&lt;b&gt;REST API Test Client&lt;/b&gt;&#xa;tests/api-test.mjs&#xa;curl / Postman" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1a1a1a;strokeColor=#a1a1aa;fontColor=#f4f4f5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="65" y="265" width="180" height="90" as="geometry" />
         </mxCell>
 
         <!-- Node 2: Application Server -->
-        <mxCell id="node-server" value="&lt;&lt;executionEnvironment&gt;&gt;&#xa;&lt;b&gt;Node.js v22 Server (:3000)&lt;/b&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=16;verticalAlign=top;align=center;fillColor=#f8fafc;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="370" y="60" width="270" height="360" as="geometry" />
+        <mxCell id="node-server" value="&lt;&lt;executionEnvironment&gt;&gt;&#xa;&lt;b&gt;Node.js v22 Server (:3000)&lt;/b&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.2;darkOpacity2=0.3;size=16;verticalAlign=top;align=center;fillColor=#222222;strokeColor=#d4d4d8;fontColor=#ffffff;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="375" y="55" width="270" height="360" as="geometry" />
         </mxCell>
-        <mxCell id="comp-express" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Express.js HTTP Server&lt;/b&gt;&#xa;CORS, JSON Parser, Static /public" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="400" y="130" width="210" height="70" as="geometry" />
+        <mxCell id="comp-express" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Express.js HTTP Server&lt;/b&gt;&#xa;CORS, JSON Parser, Static /public" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1a1a1a;strokeColor=#a1a1aa;fontColor=#f4f4f5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="405" y="125" width="210" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="comp-routes" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;REST API Routers&lt;/b&gt;&#xa;/api/customers, /api/employees&#xa;/api/products, /api/orders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="400" y="220" width="210" height="80" as="geometry" />
+        <mxCell id="comp-routes" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;REST API Routers&lt;/b&gt;&#xa;/api/customers, /api/employees&#xa;/api/products, /api/orders" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1a1a1a;strokeColor=#a1a1aa;fontColor=#f4f4f5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="405" y="215" width="210" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="comp-mongoose" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Mongoose ODM v8.10&lt;/b&gt;&#xa;Schemas, Validation &amp; Queries" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="400" y="320" width="210" height="70" as="geometry" />
+        <mxCell id="comp-mongoose" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Mongoose ODM v8.10&lt;/b&gt;&#xa;Schemas, Validation &amp; Queries" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1a1a1a;strokeColor=#a1a1aa;fontColor=#f4f4f5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="405" y="315" width="210" height="70" as="geometry" />
         </mxCell>
 
         <!-- Node 3: MongoDB Atlas -->
-        <mxCell id="node-atlas" value="&lt;&lt;cloudDatabase&gt;&gt;&#xa;&lt;b&gt;MongoDB Atlas (M0)&lt;/b&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=16;verticalAlign=top;align=center;fillColor=#f8fafc;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="730" y="60" width="230" height="360" as="geometry" />
+        <mxCell id="node-atlas" value="&lt;&lt;cloudDatabase&gt;&gt;&#xa;&lt;b&gt;MongoDB Atlas (M0)&lt;/b&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.2;darkOpacity2=0.3;size=16;verticalAlign=top;align=center;fillColor=#222222;strokeColor=#d4d4d8;fontColor=#ffffff;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="740" y="55" width="235" height="360" as="geometry" />
         </mxCell>
-        <mxCell id="db-ecom" value="&lt;b&gt;ecommerce_db&lt;/b&gt;&#xa;• customers&#xa;• employees&#xa;• products&#xa;• orders" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="765" y="135" width="160" height="145" as="geometry" />
+        <mxCell id="db-ecom" value="&lt;b&gt;ecommerce_db&lt;/b&gt;&#xa;• customers&#xa;• employees&#xa;• products&#xa;• orders" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#1a1a1a;strokeColor=#a1a1aa;fontColor=#f4f4f5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="775" y="130" width="160" height="145" as="geometry" />
         </mxCell>
-        <mxCell id="art-cluster" value="&lt;&lt;artifact&gt;&gt;&#xa;&lt;b&gt;AWS Singapore Cluster&lt;/b&gt;&#xa;mongodb+srv:// (TLS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="755" y="310" width="180" height="70" as="geometry" />
+        <mxCell id="art-cluster" value="&lt;&lt;artifact&gt;&gt;&#xa;&lt;b&gt;AWS Singapore Cluster&lt;/b&gt;&#xa;mongodb+srv:// (TLS)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1a1a1a;strokeColor=#a1a1aa;fontColor=#f4f4f5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="765" y="305" width="180" height="70" as="geometry" />
         </mxCell>
 
         <!-- Connections -->
-        <mxCell id="conn-http" value="HTTP / JSON&#xa;(REST :3000)" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=2;strokeColor=#1e293b;fontSize=11;fontStyle=1;" edge="1" parent="1" source="node-client" target="node-server">
+        <mxCell id="conn-http" value="HTTP / JSON&#xa;(REST :3000)" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=1.8;strokeColor=#e4e4e7;fontColor=#ffffff;labelBackgroundColor=#141414;fontSize=11;fontStyle=1;" edge="1" parent="1" source="node-client" target="node-server">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="conn-mongo" value="MongoDB Wire&#xa;mongodb+srv (TLS)" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=2;strokeColor=#1e293b;fontSize=11;fontStyle=1;" edge="1" parent="1" source="comp-mongoose" target="db-ecom">
+        <mxCell id="conn-mongo" value="MongoDB Wire&#xa;mongodb+srv (TLS)" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=1.8;strokeColor=#e4e4e7;fontColor=#ffffff;labelBackgroundColor=#141414;fontSize=11;fontStyle=1;" edge="1" parent="1" source="comp-mongoose" target="db-ecom">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>

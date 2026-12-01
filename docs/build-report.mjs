@@ -8,8 +8,8 @@ const readPngDataUri = (rel) =>
 const esc = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const umlImg = `<img src="${readPngDataUri('docs/diagrams/uml-deployment.png')}" alt="UML Deployment Diagram" style="max-width:100%;height:auto;" />`;
-const docModelImg = `<img src="${readPngDataUri('docs/diagrams/mongodb-document-model.png')}" alt="MongoDB Document Model Diagram" style="max-width:100%;height:auto;" />`;
+const umlImg = `<img src="${readPngDataUri('docs/diagrams/uml-deployment.png')}" alt="UML Deployment Diagram" />`;
+const docModelImg = `<img src="${readPngDataUri('docs/diagrams/mongodb-document-model.png')}" alt="MongoDB Document Model Diagram" />`;
 
 const codeFiles = [
   'server.js',
@@ -27,9 +27,9 @@ const codeFiles = [
 
 const annexHtml = codeFiles
   .map(
-    (file) => `
-    <div class="code-block">
-      <h4>${file}</h4>
+    (file, idx) => `
+    <div class="code-section">
+      <h4>${idx + 1}. ${file}</h4>
       <pre><code>${esc(read(file))}</code></pre>
     </div>`
   )
@@ -41,264 +41,372 @@ const html = `<!DOCTYPE html>
   <meta charset="UTF-8" />
   <title>Assignment 2 Report — Timur Karabalin</title>
   <style>
-    @page { size: A4; margin: 18mm 16mm; }
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+      }
+    }
+    @page :first {
+      @bottom-right { content: normal; }
+    }
     * { box-sizing: border-box; }
     body {
       font-family: "Segoe UI", Arial, sans-serif;
-      color: #1f2937;
-      line-height: 1.52;
-      font-size: 10.5pt;
+      color: #1e293b;
+      line-height: 1.55;
+      font-size: 10pt;
       margin: 0;
     }
+
+    /* COVER PAGE (Kozybayev University clean layout) */
     .cover {
       height: 92vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      border: 2px solid #1e3a8a;
-      border-radius: 10px;
-      padding: 48px;
-      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      justify-content: space-between;
+      padding: 10mm 0 6mm 0;
       page-break-after: always;
     }
-    .cover .tag {
-      font-size: 11pt;
+    .uni-header .uni-name {
+      font-size: 12pt;
       font-weight: 700;
-      color: #2563eb;
+      color: #1e3a8a;
+      letter-spacing: 0.4px;
+    }
+    .uni-header .dept-name {
+      font-size: 9.5pt;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .title-block {
+      margin: auto 0;
+    }
+    .title-block .label {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #15803d;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
-    .cover h1 {
+    .title-block h1 {
       font-size: 24pt;
-      color: #0f172a;
-      margin: 0 0 12px;
+      font-weight: 700;
+      color: #1e3a8a;
       line-height: 1.25;
+      margin: 0;
+      max-width: 92%;
     }
-    .cover .subtitle {
-      font-size: 13pt;
-      color: #475569;
-      margin-bottom: 36px;
+    .student-block {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 14px;
+    }
+    .student-block .st-heading {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
     }
     .meta-table {
-      width: 100%;
       border-collapse: collapse;
-      margin-top: 24px;
-      background: #ffffff;
-      border-radius: 8px;
-      overflow: hidden;
+      width: 100%;
     }
-    .meta-table th, .meta-table td {
-      padding: 10px 14px;
-      border: 1px solid #cbd5e1;
-      text-align: left;
-      font-size: 10.5pt;
+    .meta-table td {
+      padding: 3.5px 0;
+      font-size: 9.5pt;
+      vertical-align: top;
     }
-    .meta-table th {
-      background: #1e3a8a;
-      color: #ffffff;
-      width: 34%;
+    .meta-table td.key {
+      width: 155px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+    .meta-table td.val {
+      color: #334155;
+    }
+
+    /* SECTION HEADINGS */
+    h1.study-title {
+      font-size: 17pt;
+      color: #1e3a8a;
+      margin: 0 0 14px 0;
+      font-weight: 700;
     }
     h2 {
+      font-size: 12pt;
       color: #1e3a8a;
-      border-bottom: 2px solid #dbeafe;
-      padding-bottom: 4px;
-      margin-top: 22px;
-      font-size: 14pt;
+      margin: 18px 0 8px 0;
+      font-weight: 700;
       page-break-after: avoid;
     }
-    h3 {
-      color: #0f172a;
-      margin-top: 14px;
-      margin-bottom: 6px;
-      font-size: 11.5pt;
+    h3.green-sub {
+      font-size: 10pt;
+      color: #15803d;
+      margin: 12px 0 8px 0;
+      font-weight: 700;
       page-break-after: avoid;
     }
-    p, li { margin-bottom: 6px; }
-    ul { padding-left: 20px; }
-    table.api-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0 16px;
-      font-size: 9.2pt;
-    }
-    table.api-table th, table.api-table td {
-      border: 1px solid #cbd5e1;
-      padding: 6px 8px;
-      text-align: left;
-    }
-    table.api-table th {
-      background: #f1f5f9;
-      color: #0f172a;
-    }
+    p { margin: 0 0 8px 0; text-align: left; }
+    ul { margin: 4px 0 10px 0; padding-left: 18px; }
+    li { margin-bottom: 5px; }
+
     code {
       font-family: Consolas, "Courier New", monospace;
-      background: #f1f5f9;
-      padding: 1px 4px;
-      border-radius: 3px;
+      color: #1e3a8a;
       font-size: 9pt;
     }
-    .diagram-box {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 10px;
-      margin: 12px 0;
+
+    /* ACADEMIC MINIMALIST TABLES */
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px 0;
+      font-size: 8.8pt;
+      border-top: 1.8px solid #1e3a8a;
+      border-bottom: 1.8px solid #1e3a8a;
+    }
+    table.clean-table th {
+      text-align: left;
+      padding: 7px 6px;
+      color: #1e3a8a;
+      font-weight: 700;
+      border-bottom: 1.2px solid #1e3a8a;
+    }
+    table.clean-table td {
+      padding: 6px 6px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #334155;
+    }
+    table.clean-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.clean-table td.first-col {
+      color: #1e3a8a;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* DARK DRAW.IO FIGURES */
+    .figure-wrap {
+      margin: 10px 0 14px 0;
       text-align: center;
-      background: #ffffff;
       page-break-inside: avoid;
     }
-    .diagram-box svg {
+    .figure-wrap img {
       max-width: 100%;
       height: auto;
+      border-radius: 3px;
     }
-    .page-break { page-break-before: always; }
-    .code-block {
+    .figure-caption {
+      font-size: 8.8pt;
+      font-style: italic;
+      color: #475569;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* SOURCE CODE ANNEX (clean white, green headings) */
+    .code-section {
       margin-bottom: 14px;
-      page-break-inside: avoid;
     }
-    .code-block h4 {
-      margin: 0 0 4px;
-      font-size: 10pt;
-      color: #1e3a8a;
-      font-family: Consolas, monospace;
+    .code-section h4 {
+      margin: 10px 0 4px 0;
+      font-size: 9.8pt;
+      color: #15803d;
+      font-weight: 700;
+      page-break-after: avoid;
     }
-    .code-block pre {
+    .code-section pre {
       margin: 0;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 8px 10px;
+      padding: 0;
+      font-family: Consolas, "Courier New", monospace;
       font-size: 7.8pt;
-      line-height: 1.35;
+      line-height: 1.38;
+      color: #1e293b;
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .code-block pre code {
-      background: transparent;
-      padding: 0;
+    .code-section pre code {
+      color: inherit;
       font-size: inherit;
+    }
+    .conclusion-divider {
+      border-top: 1px solid #cbd5e1;
+      margin-top: 18px;
+      padding-top: 10px;
     }
   </style>
 </head>
 <body>
 
-  <!-- COVER PAGE -->
+  <!-- PAGE 1: COVER PAGE -->
   <section class="cover">
-    <div class="tag">Assignment 2 — Technical Report</div>
-    <h1>Web Service Development for E-Commerce System</h1>
-    <div class="subtitle">RESTful Backend Architecture Using Node.js, Express, and MongoDB</div>
-    <table class="meta-table">
-      <tr><th>Student Full Name</th><td>Timur Karabalin</td></tr>
-      <tr><th>Student ID</th><td>10624213</td></tr>
-      <tr><th>Course Name</th><td>Information and Communication Technologies</td></tr>
-      <tr><th>Date of Submission</th><td>December 1, 2026</td></tr>
-      <tr><th>Git Repository</th><td>https://github.com/timurkarabalin2006-hub/ecommerce-system</td></tr>
-    </table>
+    <div class="uni-header">
+      <div class="uni-name">KOZYBAYEV UNIVERSITY</div>
+      <div class="dept-name">Department of Information and Communication Technologies</div>
+    </div>
+
+    <div class="title-block">
+      <div class="label">TITLE OF THE REPORT</div>
+      <h1>Design and Implementation of a Web-Based E-Commerce Service using Node.js and MongoDB</h1>
+    </div>
+
+    <div class="student-block">
+      <div class="st-heading">STUDENT INFORMATION</div>
+      <table class="meta-table">
+        <tr><td class="key">Full Name:</td><td class="val">Timur Karabalin</td></tr>
+        <tr><td class="key">Student ID:</td><td class="val">10624213</td></tr>
+        <tr><td class="key">Course Name:</td><td class="val">Information and Communication Technologies</td></tr>
+        <tr><td class="key">Date of Submission:</td><td class="val">December 1, 2026</td></tr>
+        <tr><td class="key">Git Repository:</td><td class="val">https://github.com/timurkarabalin2006-hub/ecommerce-system</td></tr>
+      </table>
+    </div>
   </section>
 
-  <!-- 1. OBJECTIVE -->
-  <h2>1. Objective</h2>
+  <!-- STUDY EXPLANATION -->
+  <h1 class="study-title">Study Explanation</h1>
+
+  <h2>2.1 Objective</h2>
   <p>
-    The objective of this project is to design, implement, and test a RESTful e-commerce web service using
-    <strong>Node.js</strong>, <strong>Express.js</strong>, and <strong>MongoDB</strong> (via the Mongoose ODM).
-    The service exposes JSON-based HTTP endpoints to manage customers, employees and their roles, products and
-    inventory levels, and customer orders with automated server-side total calculation and stock deduction.
-    A lightweight browser-based testing interface and an automated Node.js API test script are included to
-    verify correctness across all operations.
+    The objective of this study is to design and develop a web-based e-commerce RESTful service using
+    <strong>Node.js</strong>, <strong>Express.js</strong>, and <strong>MongoDB Atlas</strong> (via the Mongoose ODM).
+    The backend exposes JSON-formatted HTTP endpoints to manage customers, employees and their roles, products
+    and inventory stock, and customer orders with automated server-side total calculation and stock deduction.
+    A browser-based testing interface and an automated Node.js API test script are included to verify all services.
   </p>
 
-  <!-- 2. REQUIREMENT ANALYSIS -->
-  <h2>2. Requirement Analysis</h2>
-  <h3>2.1 Functional Requirements</h3>
-  <ul>
-    <li><strong>Customer Management:</strong> Create, list, view by ID, update, and delete customer records with email uniqueness validation.</li>
-    <li><strong>Employee Management:</strong> Create, list (with optional role filtering), view, update, delete employees, and update employee roles/departments.</li>
-    <li><strong>Product &amp; Inventory Management:</strong> Add new products with unique SKUs, list/filter products, update product details, adjust inventory stock levels, and remove products.</li>
-    <li><strong>Order Management &amp; Placement:</strong> Place new orders linked to an existing customer and one or more products; validate available stock, deduct ordered quantities from product inventory, compute line-item subtotals and overall <code>totalAmount</code> on the server, view order details, update order status, and delete orders.</li>
-    <li><strong>Testing Interface:</strong> Provide a web UI (<code>public/index.html</code>) and an automated REST client test suite (<code>tests/api-test.mjs</code>) to exercise all endpoints.</li>
-  </ul>
-  <h3>2.2 Non-Functional Requirements</h3>
-  <ul>
-    <li><strong>Data Format &amp; Protocol:</strong> All API requests and responses use JSON over HTTP with appropriate status codes (<code>200</code>, <code>201</code>, <code>400</code>, <code>404</code>, <code>409</code>, <code>500</code>).</li>
-    <li><strong>Persistence:</strong> All entities are persisted in MongoDB (<code>ecommerce_db</code>) using structured Mongoose schemas.</li>
-    <li><strong>Maintainability:</strong> Modular separation between configuration (<code>config/</code>), data models (<code>models/</code>), route controllers (<code>routes/</code>), shared error handling (<code>utils/</code>), and frontend assets (<code>public/</code>).</li>
-  </ul>
-
-  <!-- 3. UML DEPLOYMENT DIAGRAM -->
-  <h2>3. UML Deployment Diagram</h2>
+  <h2>2.2 Requirement Analysis</h2>
   <p>
-    The deployment architecture consists of three logical execution nodes: the <strong>Client Workstation</strong>
-    (running the browser-based test console or automated REST clients), the <strong>Node.js v22 Application Server</strong>
-    listening on port <code>3000</code>, and the <strong>MongoDB Atlas Cloud Database (M0 Cluster)</strong> accessed over TLS via <code>mongodb+srv://</code>.
+    An analysis of the assignment requirements identifies four core functional areas: managing customers, managing
+    employees and their roles, managing products and inventory, and placing/viewing orders linked to customers and products.
   </p>
-  <div class="diagram-box">${umlImg}</div>
 
-  <!-- 4. MONGODB DOCUMENT MODEL -->
-  <div class="page-break"></div>
-  <h2>4. MongoDB Document Model</h2>
-  <p>
-    The database <code>ecommerce_db</code> contains four collections: <code>customers</code>, <code>employees</code>,
-    <code>products</code>, and <code>orders</code>. The <code>orders</code> collection uses a hybrid referencing and
-    embedding strategy: it references <code>customers</code> via <code>ObjectId</code> and embeds an array of
-    <code>OrderItem</code> subdocuments, each referencing a <code>Product</code> while capturing a point-in-time snapshot
-    of <code>productName</code> and <code>unitPrice</code> so historical order totals remain accurate even if catalog prices change.
-  </p>
-  <div class="diagram-box">${docModelImg}</div>
-
-  <!-- 5. API ENDPOINTS -->
-  <h2>5. Description of API Endpoints</h2>
-  <table class="api-table">
+  <h3 class="green-sub">Identified Collections, Fields, and Operations</h3>
+  <table class="clean-table">
     <thead>
-      <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Status Codes</th></tr>
+      <tr>
+        <th>Collection / Model</th>
+        <th>Role</th>
+        <th>Key Fields</th>
+        <th>API Operations</th>
+      </tr>
     </thead>
     <tbody>
-      <tr><td>GET</td><td><code>/api/health</code></td><td>Health check returning service status and timestamp</td><td>200</td></tr>
-      <tr><td>GET</td><td><code>/api/customers</code></td><td>List all customers sorted by creation date</td><td>200, 500</td></tr>
-      <tr><td>GET</td><td><code>/api/customers/:id</code></td><td>Retrieve a single customer record by ID</td><td>200, 400, 404</td></tr>
-      <tr><td>POST</td><td><code>/api/customers</code></td><td>Create a new customer record</td><td>201, 400, 409</td></tr>
-      <tr><td>PUT</td><td><code>/api/customers/:id</code></td><td>Update customer contact/address fields</td><td>200, 400, 404, 409</td></tr>
-      <tr><td>DELETE</td><td><code>/api/customers/:id</code></td><td>Delete a customer record</td><td>200, 400, 404</td></tr>
-      <tr><td>GET</td><td><code>/api/employees</code></td><td>List employees (optional <code>?role=</code> filter)</td><td>200, 500</td></tr>
-      <tr><td>POST</td><td><code>/api/employees</code></td><td>Add a new employee with role and department</td><td>201, 400, 409</td></tr>
-      <tr><td>PUT</td><td><code>/api/employees/:id</code></td><td>Update full employee details</td><td>200, 400, 404</td></tr>
-      <tr><td>PATCH</td><td><code>/api/employees/:id/role</code></td><td>Update employee role, department, or active flag</td><td>200, 400, 404</td></tr>
-      <tr><td>DELETE</td><td><code>/api/employees/:id</code></td><td>Remove an employee record</td><td>200, 400, 404</td></tr>
-      <tr><td>GET</td><td><code>/api/products</code></td><td>List products (optional <code>?category=</code> filter)</td><td>200, 500</td></tr>
-      <tr><td>POST</td><td><code>/api/products</code></td><td>Add a new product to the catalog</td><td>201, 400, 409</td></tr>
-      <tr><td>PUT</td><td><code>/api/products/:id</code></td><td>Update product information</td><td>200, 400, 404</td></tr>
-      <tr><td>PATCH</td><td><code>/api/products/:id/inventory</code></td><td>Set exact <code>stock</code> or adjust by <code>delta</code></td><td>200, 400, 404</td></tr>
-      <tr><td>DELETE</td><td><code>/api/products/:id</code></td><td>Delete a product from the catalog</td><td>200, 400, 404</td></tr>
-      <tr><td>GET</td><td><code>/api/orders</code></td><td>List all orders with populated customer &amp; product data</td><td>200, 500</td></tr>
-      <tr><td>GET</td><td><code>/api/orders/:id</code></td><td>View detailed order breakdown and total amount</td><td>200, 400, 404</td></tr>
-      <tr><td>POST</td><td><code>/api/orders</code></td><td>Place order: verify customer/stock, deduct inventory, compute total</td><td>201, 400, 404</td></tr>
-      <tr><td>PATCH</td><td><code>/api/orders/:id/status</code></td><td>Update order lifecycle status</td><td>200, 400, 404</td></tr>
-      <tr><td>DELETE</td><td><code>/api/orders/:id</code></td><td>Delete an order record</td><td>200, 400, 404</td></tr>
+      <tr>
+        <td class="first-col">Customer</td>
+        <td>Customer Entity</td>
+        <td><code>name, email, phone, address</code></td>
+        <td>Add, list, view, update, delete</td>
+      </tr>
+      <tr>
+        <td class="first-col">Employee</td>
+        <td>Staff &amp; Roles</td>
+        <td><code>name, email, role, department, salary</code></td>
+        <td>Add, list, view, update, role patch, delete</td>
+      </tr>
+      <tr>
+        <td class="first-col">Product</td>
+        <td>Catalog &amp; Stock</td>
+        <td><code>name, sku, category, price, stock</code></td>
+        <td>Add, list, view, update, inventory patch, delete</td>
+      </tr>
+      <tr>
+        <td class="first-col">OrderItem</td>
+        <td>Embedded Subdoc</td>
+        <td><code>product, productName, quantity, unitPrice, subtotal</code></td>
+        <td>Snapshot price &amp; subtotal per line item</td>
+      </tr>
+      <tr>
+        <td class="first-col">Order</td>
+        <td>Customer Order</td>
+        <td><code>customer, items[], totalAmount, status, notes</code></td>
+        <td>Place order, list, view, update status, delete</td>
+      </tr>
     </tbody>
   </table>
 
-  <!-- 6. DESIGN & IMPLEMENTATION NOTES -->
-  <h2>6. Design and Implementation Notes</h2>
+  <h3 class="green-sub">System Operations</h3>
   <ul>
-    <li><strong>Server-Side Order Calculation &amp; Stock Integrity:</strong> In <code>routes/orderRoutes.js</code>, <code>POST /api/orders</code> validates the customer and checks every requested product's stock <em>before</em> deducting any inventory. Line-item subtotals and <code>totalAmount</code> are calculated strictly on the server using catalog prices to prevent client-side tampering.</li>
-    <li><strong>Centralized Error Handling:</strong> <code>utils/handleError.js</code> maps Mongoose <code>ValidationError</code> and <code>CastError</code> to HTTP <code>400</code>, duplicate key errors (code <code>11000</code> on unique emails/SKUs) to HTTP <code>409</code>, and unexpected failures to HTTP <code>500</code>.</li>
-    <li><strong>Frontend Testing Console:</strong> <code>public/index.html</code> and <code>public/app.js</code> provide a single-page interface with tabs for Customers, Employees, Products, and Orders, plus a live JSON response inspector showing the HTTP method, URL, status code, and payload.</li>
-    <li><strong>Automated Verification:</strong> Running <code>npm test</code> (<code>tests/api-test.mjs</code>) against the live Express + MongoDB instance executed 14 end-to-end assertions (CRUD, role updates, inventory adjustment, order placement, stock deduction, insufficient-stock <code>400</code> rejection, and <code>404</code> verification after deletion), all passing.</li>
+    <li><strong>Customer &amp; Employee Management:</strong> Adding, viewing, updating, and deleting customer and employee records, with role-based filtering and role updates for employees.</li>
+    <li><strong>Product &amp; Inventory Management:</strong> Adding products with unique SKUs, adjusting stock levels via exact value or delta, and removing products.</li>
+    <li><strong>Order Placement:</strong> Associating orders with an existing customer and products, validating available stock, deducting inventory, and calculating line-item subtotals and <code>totalAmount</code> on the server.</li>
   </ul>
 
-  <!-- 7. CONCLUSION -->
-  <h2>7. Conclusion</h2>
+  <h2>2.3 UML Deployment Diagram</h2>
   <p>
-    The implemented Node.js and MongoDB e-commerce web service fulfills all functional and architectural requirements
-    of Assignment 2. Separating Mongoose schemas, Express route handlers, centralized error mapping, and the static
-    testing UI yields a clean, maintainable codebase that accurately models e-commerce workflows—particularly
-    linking customers and products into orders with reliable server-side total calculation and inventory updates.
+    The UML deployment diagram below illustrates the three-tier runtime architecture: the Client Workstation
+    (web browser testing UI and REST test scripts), the Node.js v22 Express Server on port <code>3000</code>,
+    and the MongoDB Atlas (M0) cloud cluster accessed over TLS via <code>mongodb+srv://</code>.
   </p>
+  <div class="figure-wrap">
+    ${umlImg}
+    <div class="figure-caption">Figure 1: UML Deployment Diagram of the E-Commerce Web Service (designed in draw.io).</div>
+  </div>
 
-  <!-- 8. ANNEX: SOURCE CODE -->
-  <div class="page-break"></div>
-  <h2>8. Annex — Git Repository &amp; Source Code</h2>
+  <h2>2.4 MongoDB Document Model</h2>
+  <p>
+    The document model in <code>ecommerce_db</code> uses four collections. The <code>orders</code> collection
+    references <code>customers</code> via <code>ObjectId</code> (<code>N : 1</code>) and embeds an array of
+    <code>OrderItem</code> subdocuments referencing <code>products</code> (<code>N : M</code>) while storing
+    a point-in-time snapshot of <code>productName</code> and <code>unitPrice</code>.
+  </p>
+  <div class="figure-wrap">
+    ${docModelImg}
+    <div class="figure-caption">Figure 2: MongoDB Document Model of the E-Commerce Web Service (designed in draw.io).</div>
+  </div>
+
+  <h2>2.5 Description of API Endpoints</h2>
+  <table class="clean-table">
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Endpoint</th>
+        <th>Description</th>
+        <th>Status Codes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="first-col">GET</td><td><code>/api/health</code></td><td>Health check returning service status</td><td>200</td></tr>
+      <tr><td class="first-col">GET / POST</td><td><code>/api/customers</code></td><td>List all customers or add a new customer</td><td>200, 201, 400, 409</td></tr>
+      <tr><td class="first-col">GET / PUT / DELETE</td><td><code>/api/customers/:id</code></td><td>View, update, or delete a customer by ID</td><td>200, 400, 404</td></tr>
+      <tr><td class="first-col">GET / POST</td><td><code>/api/employees</code></td><td>List employees (optional <code>?role=</code>) or add employee</td><td>200, 201, 400, 409</td></tr>
+      <tr><td class="first-col">PUT / PATCH / DELETE</td><td><code>/api/employees/:id[/role]</code></td><td>Update employee, change role, or delete</td><td>200, 400, 404</td></tr>
+      <tr><td class="first-col">GET / POST</td><td><code>/api/products</code></td><td>List products (optional <code>?category=</code>) or add product</td><td>200, 201, 400, 409</td></tr>
+      <tr><td class="first-col">PUT / PATCH / DELETE</td><td><code>/api/products/:id[/inventory]</code></td><td>Update product, adjust stock, or remove product</td><td>200, 400, 404</td></tr>
+      <tr><td class="first-col">GET / POST</td><td><code>/api/orders</code></td><td>List all orders or place a new order</td><td>200, 201, 400, 404</td></tr>
+      <tr><td class="first-col">GET / PATCH / DELETE</td><td><code>/api/orders/:id[/status]</code></td><td>View order details, update status, or delete</td><td>200, 400, 404</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2.6 Design and Implementation Notes</h2>
+  <ul>
+    <li><strong>Modular Architecture:</strong> Source files are organized into <code>config/</code>, <code>models/</code>, <code>routes/</code>, <code>utils/</code>, <code>public/</code>, and <code>tests/</code>.</li>
+    <li><strong>Server-Side Order Validation:</strong> <code>POST /api/orders</code> verifies customer existence and stock availability for every item <em>before</em> deducting inventory, and computes <code>totalAmount</code> on the server.</li>
+    <li><strong>Centralized Error Mapping:</strong> <code>utils/handleError.js</code> maps Mongoose <code>ValidationError</code> and <code>CastError</code> to HTTP <code>400</code>, duplicate keys (<code>11000</code>) to <code>409</code>, and unexpected errors to <code>500</code>.</li>
+    <li><strong>REST API Testing:</strong> Verified via the web UI (<code>http://localhost:3000</code>) and automated <code>tests/api-test.mjs</code> (14/14 assertions passing against MongoDB Atlas).</li>
+  </ul>
+
+  <h2>2.7 Source Code (Annex)</h2>
   <p><strong>Git Repository:</strong> <code>https://github.com/timurkarabalin2006-hub/ecommerce-system</code></p>
   ${annexHtml}
+
+  <div class="conclusion-divider">
+    <h2>2.8 Conclusion</h2>
+    <p>
+      This study successfully designed and implemented a RESTful e-commerce web service using Node.js, Express,
+      and MongoDB Atlas. Separating Mongoose schemas, Express route handlers, centralized error mapping, and the
+      browser testing UI results in a clean, maintainable backend that fulfills all functional and architectural
+      requirements of Assignment 2.
+    </p>
+  </div>
 
 </body>
 </html>`;
