@@ -3,11 +3,13 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const readPngDataUri = (rel) =>
+  `data:image/png;base64,${fs.readFileSync(path.join(root, rel)).toString('base64')}`;
 const esc = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const umlSvg = read('docs/diagrams/uml-deployment.svg');
-const docModelSvg = read('docs/diagrams/mongodb-document-model.svg');
+const umlImg = `<img src="${readPngDataUri('docs/diagrams/uml-deployment.png')}" alt="UML Deployment Diagram" style="max-width:100%;height:auto;" />`;
+const docModelImg = `<img src="${readPngDataUri('docs/diagrams/mongodb-document-model.png')}" alt="MongoDB Document Model Diagram" style="max-width:100%;height:auto;" />`;
 
 const codeFiles = [
   'server.js',
@@ -229,7 +231,7 @@ const html = `<!DOCTYPE html>
     (running the browser-based test console or automated REST clients), the <strong>Node.js v22 Application Server</strong>
     listening on port <code>3000</code>, and the <strong>MongoDB Atlas Cloud Database (M0 Cluster)</strong> accessed over TLS via <code>mongodb+srv://</code>.
   </p>
-  <div class="diagram-box">${umlSvg}</div>
+  <div class="diagram-box">${umlImg}</div>
 
   <!-- 4. MONGODB DOCUMENT MODEL -->
   <div class="page-break"></div>
@@ -241,7 +243,7 @@ const html = `<!DOCTYPE html>
     <code>OrderItem</code> subdocuments, each referencing a <code>Product</code> while capturing a point-in-time snapshot
     of <code>productName</code> and <code>unitPrice</code> so historical order totals remain accurate even if catalog prices change.
   </p>
-  <div class="diagram-box">${docModelSvg}</div>
+  <div class="diagram-box">${docModelImg}</div>
 
   <!-- 5. API ENDPOINTS -->
   <h2>5. Description of API Endpoints</h2>
