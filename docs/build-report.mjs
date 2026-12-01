@@ -309,13 +309,13 @@ const html = `<!DOCTYPE html>
       <tr>
         <td class="first-col">Employee</td>
         <td>Staff &amp; Roles</td>
-        <td><code>name, email, role, department, salary</code></td>
+        <td><code>name, email, role, department, salary, isActive</code></td>
         <td>Add, list, view, update, role patch, delete</td>
       </tr>
       <tr>
         <td class="first-col">Product</td>
         <td>Catalog &amp; Stock</td>
-        <td><code>name, sku, category, price, stock</code></td>
+        <td><code>name, sku, category, price, stock, description</code></td>
         <td>Add, list, view, update, inventory patch, delete</td>
       </tr>
       <tr>
@@ -378,9 +378,9 @@ const html = `<!DOCTYPE html>
       <tr><td class="first-col">GET / POST</td><td><code>/api/customers</code></td><td>List all customers or add a new customer</td><td>200, 201, 400, 409</td></tr>
       <tr><td class="first-col">GET / PUT / DELETE</td><td><code>/api/customers/:id</code></td><td>View, update, or delete a customer by ID</td><td>200, 400, 404</td></tr>
       <tr><td class="first-col">GET / POST</td><td><code>/api/employees</code></td><td>List employees (optional <code>?role=</code>) or add employee</td><td>200, 201, 400, 409</td></tr>
-      <tr><td class="first-col">PUT / PATCH / DELETE</td><td><code>/api/employees/:id[/role]</code></td><td>Update employee, change role, or delete</td><td>200, 400, 404</td></tr>
+      <tr><td class="first-col">GET / PUT / PATCH / DELETE</td><td><code>/api/employees/:id[/role]</code></td><td>View, update employee, change role, or delete</td><td>200, 400, 404</td></tr>
       <tr><td class="first-col">GET / POST</td><td><code>/api/products</code></td><td>List products (optional <code>?category=</code>) or add product</td><td>200, 201, 400, 409</td></tr>
-      <tr><td class="first-col">PUT / PATCH / DELETE</td><td><code>/api/products/:id[/inventory]</code></td><td>Update product, adjust stock, or remove product</td><td>200, 400, 404</td></tr>
+      <tr><td class="first-col">GET / PUT / PATCH / DELETE</td><td><code>/api/products/:id[/inventory]</code></td><td>View, update product, adjust stock, or remove product</td><td>200, 400, 404</td></tr>
       <tr><td class="first-col">GET / POST</td><td><code>/api/orders</code></td><td>List all orders or place a new order</td><td>200, 201, 400, 404</td></tr>
       <tr><td class="first-col">GET / PATCH / DELETE</td><td><code>/api/orders/:id[/status]</code></td><td>View order details, update status, or delete</td><td>200, 400, 404</td></tr>
     </tbody>
