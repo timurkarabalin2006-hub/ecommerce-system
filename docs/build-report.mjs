@@ -3,13 +3,13 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
-const readPngDataUri = (rel) =>
-  `data:image/png;base64,${fs.readFileSync(path.join(root, rel)).toString('base64')}`;
+const readImgDataUri = (rel, mime = 'image/jpeg') =>
+  `data:${mime};base64,${fs.readFileSync(path.join(root, rel)).toString('base64')}`;
 const esc = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const umlImg = `<img src="${readPngDataUri('docs/diagrams/uml-deployment.png')}" alt="UML Deployment Diagram" />`;
-const docModelImg = `<img src="${readPngDataUri('docs/diagrams/mongodb-document-model.png')}" alt="MongoDB Document Model Diagram" />`;
+const umlImg = `<img src="${readImgDataUri('docs/diagrams/uml-deployment-final.jpg', 'image/jpeg')}" alt="UML Deployment Diagram" />`;
+const docModelImg = `<img src="${readImgDataUri('docs/diagrams/mongodb-document-model-final.jpg', 'image/jpeg')}" alt="MongoDB Document Model Diagram" />`;
 
 const codeFiles = [
   'server.js',
