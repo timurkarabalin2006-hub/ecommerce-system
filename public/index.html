@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Web Service — API Test Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>E-Commerce Web Service Console</h1>
+      <p class="subtitle">Node.js + Express + MongoDB REST API Testing Interface</p>
+    </div>
+    <div id="healthBadge" class="badge badge-pending">Checking API...</div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="customers">Customers</button>
+    <button class="tab" data-tab="employees">Employees</button>
+    <button class="tab" data-tab="products">Products &amp; Inventory</button>
+    <button class="tab" data-tab="orders">Orders &amp; Place Order</button>
+  </nav>
+
+  <main class="container">
+    <!-- CUSTOMERS TAB -->
+    <section id="tab-customers" class="panel active">
+      <div class="grid-2">
+        <form id="customerForm" class="card">
+          <h2>Add / Update Customer</h2>
+          <input type="hidden" id="customerId" />
+          <label>Full Name *
+            <input type="text" id="custName" required placeholder="e.g. Amina Serikova" />
+          </label>
+          <label>Email *
+            <input type="email" id="custEmail" required placeholder="amina@example.com" />
+          </label>
+          <label>Phone
+            <input type="text" id="custPhone" placeholder="+7 701 555 0101" />
+          </label>
+          <label>Address
+            <input type="text" id="custAddress" placeholder="Astana, Kabanbay Batyr 53" />
+          </label>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Save Customer</button>
+            <button type="button" id="custReset" class="btn-secondary">Clear</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Customer List</h2>
+            <button type="button" class="btn-secondary" onclick="loadCustomers()">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="customersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPLOYEES TAB -->
+    <section id="tab-employees" class="panel">
+      <div class="grid-2">
+        <form id="employeeForm" class="card">
+          <h2>Add / Update Employee</h2>
+          <input type="hidden" id="employeeId" />
+          <label>Full Name *
+            <input type="text" id="empName" required placeholder="e.g. Daniyar Alimov" />
+          </label>
+          <label>Email *
+            <input type="email" id="empEmail" required placeholder="daniyar@store.kz" />
+          </label>
+          <label>Role *
+            <select id="empRole">
+              <option value="sales">Sales</option>
+              <option value="manager">Manager</option>
+              <option value="warehouse">Warehouse</option>
+              <option value="support">Support</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <label>Department
+            <input type="text" id="empDept" placeholder="Operations" />
+          </label>
+          <label>Salary
+            <input type="number" id="empSalary" min="0" step="0.01" placeholder="2500" />
+          </label>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Save Employee</button>
+            <button type="button" id="empReset" class="btn-secondary">Clear</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Employee List</h2>
+            <button type="button" class="btn-secondary" onclick="loadEmployees()">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Role</th><th>Department</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="employeesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS TAB -->
+    <section id="tab-products" class="panel">
+      <div class="grid-2">
+        <form id="productForm" class="card">
+          <h2>Add / Update Product</h2>
+          <input type="hidden" id="productId" />
+          <label>Product Name *
+            <input type="text" id="prodName" required placeholder="e.g. Wireless Keyboard" />
+          </label>
+          <label>SKU *
+            <input type="text" id="prodSku" required placeholder="KB-2026" />
+          </label>
+          <label>Category
+            <input type="text" id="prodCategory" placeholder="Electronics" />
+          </label>
+          <div class="grid-2-tight">
+            <label>Price ($) *
+              <input type="number" id="prodPrice" required min="0" step="0.01" placeholder="79.99" />
+            </label>
+            <label>Stock *
+              <input type="number" id="prodStock" required min="0" step="1" placeholder="25" />
+            </label>
+          </div>
+          <label>Description
+            <input type="text" id="prodDesc" placeholder="Mechanical wireless keyboard" />
+          </label>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Save Product</button>
+            <button type="button" id="prodReset" class="btn-secondary">Clear</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Product Inventory</h2>
+            <button type="button" class="btn-secondary" onclick="loadProducts()">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>SKU</th><th>Name</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="productsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDERS TAB -->
+    <section id="tab-orders" class="panel">
+      <div class="grid-2">
+        <form id="orderForm" class="card">
+          <h2>Place New Order</h2>
+          <label>Customer *
+            <select id="orderCustomer" required></select>
+          </label>
+          <div class="order-items-box">
+            <div class="card-header">
+              <strong>Order Items</strong>
+              <button type="button" class="btn-secondary" onclick="addOrderItemRow()">+ Add Item</button>
+            </div>
+            <div id="orderItemsContainer"></div>
+          </div>
+          <label>Notes
+            <input type="text" id="orderNotes" placeholder="Deliver between 10:00 and 18:00" />
+          </label>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Place Order</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Orders</h2>
+            <button type="button" class="btn-secondary" onclick="loadOrders()">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="ordersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE API RESPONSE LOG -->
+    <section class="card log-card">
+      <div class="card-header">
+        <h2>Last API Response</h2>
+        <span id="lastRequestMeta" class="meta">No requests sent yet</span>
+      </div>
+      <pre id="apiOutput">{ "hint": "Use any form or button above to test the REST API." }</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

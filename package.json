@@ -1,0 +1,20 @@
+{
+  "name": "ecommerce-system",
+  "version": "1.0.0",
+  "description": "Assignment 2 - Web Service Development for E-Commerce System (Node.js, Express, MongoDB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api-test.mjs"
+  },
+  "keywords": ["ecommerce", "nodejs", "express", "mongodb", "rest-api"],
+  "author": "Timur Karabalin",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.10.0",
+    "morgan": "^1.10.0"
+  }
+}

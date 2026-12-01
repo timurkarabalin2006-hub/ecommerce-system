@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assignment 2 Report — Timur Karabalin</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1f2937;
+      line-height: 1.52;
+      font-size: 10.5pt;
+      margin: 0;
+    }
+    .cover {
+      height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 2px solid #1e3a8a;
+      border-radius: 10px;
+      padding: 48px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      page-break-after: always;
+    }
+    .cover .tag {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #2563eb;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 14px;
+    }
+    .cover h1 {
+      font-size: 24pt;
+      color: #0f172a;
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+    .cover .subtitle {
+      font-size: 13pt;
+      color: #475569;
+      margin-bottom: 36px;
+    }
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .meta-table th, .meta-table td {
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      text-align: left;
+      font-size: 10.5pt;
+    }
+    .meta-table th {
+      background: #1e3a8a;
+      color: #ffffff;
+      width: 34%;
+    }
+    h2 {
+      color: #1e3a8a;
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 4px;
+      margin-top: 22px;
+      font-size: 14pt;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #0f172a;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 11.5pt;
+      page-break-after: avoid;
+    }
+    p, li { margin-bottom: 6px; }
+    ul { padding-left: 20px; }
+    table.api-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 9.2pt;
+    }
+    table.api-table th, table.api-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.api-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 9pt;
+    }
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 12px 0;
+      text-align: center;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .page-break { page-break-before: always; }
+    .code-block {
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+    }
+    .code-block h4 {
+      margin: 0 0 4px;
+      font-size: 10pt;
+      color: #1e3a8a;
+      font-family: Consolas, monospace;
+    }
+    .code-block pre {
+      margin: 0;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 7.8pt;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .code-block pre code {
+      background: transparent;
+      padding: 0;
+      font-size: inherit;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <section class="cover">
+    <div class="tag">Assignment 2 — Technical Report</div>
+    <h1>Web Service Development for E-Commerce System</h1>
+    <div class="subtitle">RESTful Backend Architecture Using Node.js, Express, and MongoDB</div>
+    <table class="meta-table">
+      <tr><th>Student Full Name</th><td>Timur Karabalin</td></tr>
+      <tr><th>Student ID</th><td>10624213</td></tr>
+      <tr><th>Course Name</th><td>Information and Communication Technologies</td></tr>
+      <tr><th>Date of Submission</th><td>December 1, 2026</td></tr>
+      <tr><th>Git Repository</th><td>https://github.com/timurkarabalin2006-hub/ecommerce-system</td></tr>
+    </table>
+  </section>
+
+  <!-- 1. OBJECTIVE -->
+  <h2>1. Objective</h2>
+  <p>
+    The objective of this project is to design, implement, and test a RESTful e-commerce web service using
+    <strong>Node.js</strong>, <strong>Express.js</strong>, and <strong>MongoDB</strong> (via the Mongoose ODM).
+    The service exposes JSON-based HTTP endpoints to manage customers, employees and their roles, products and
+    inventory levels, and customer orders with automated server-side total calculation and stock deduction.
+    A lightweight browser-based testing interface and an automated Node.js API test script are included to
+    verify correctness across all operations.
+  </p>
+
+  <!-- 2. REQUIREMENT ANALYSIS -->
+  <h2>2. Requirement Analysis</h2>
+  <h3>2.1 Functional Requirements</h3>
+  <ul>
+    <li><strong>Customer Management:</strong> Create, list, view by ID, update, and delete customer records with email uniqueness validation.</li>
+    <li><strong>Employee Management:</strong> Create, list (with optional role filtering), view, update, delete employees, and update employee roles/departments.</li>
+    <li><strong>Product &amp; Inventory Management:</strong> Add new products with unique SKUs, list/filter products, update product details, adjust inventory stock levels, and remove products.</li>
+    <li><strong>Order Management &amp; Placement:</strong> Place new orders linked to an existing customer and one or more products; validate available stock, deduct ordered quantities from product inventory, compute line-item subtotals and overall <code>totalAmount</code> on the server, view order details, update order status, and delete orders.</li>
+    <li><strong>Testing Interface:</strong> Provide a web UI (<code>public/index.html</code>) and an automated REST client test suite (<code>tests/api-test.mjs</code>) to exercise all endpoints.</li>
+  </ul>
+  <h3>2.2 Non-Functional Requirements</h3>
+  <ul>
+    <li><strong>Data Format &amp; Protocol:</strong> All API requests and responses use JSON over HTTP with appropriate status codes (<code>200</code>, <code>201</code>, <code>400</code>, <code>404</code>, <code>409</code>, <code>500</code>).</li>
+    <li><strong>Persistence:</strong> All entities are persisted in MongoDB (<code>ecommerce_db</code>) using structured Mongoose schemas.</li>
+    <li><strong>Maintainability:</strong> Modular separation between configuration (<code>config/</code>), data models (<code>models/</code>), route controllers (<code>routes/</code>), shared error handling (<code>utils/</code>), and frontend assets (<code>public/</code>).</li>
+  </ul>
+
+  <!-- 3. UML DEPLOYMENT DIAGRAM -->
+  <h2>3. UML Deployment Diagram</h2>
+  <p>
+    The deployment architecture consists of three logical execution nodes: the <strong>Client Workstation</strong>
+    (running the browser-based test console or automated REST clients), the <strong>Node.js v22 Application Server</strong>
+    listening on port <code>3000</code>, and the <strong>MongoDB 8.2 Database Server</strong> listening on port <code>27017</code>.
+  </p>
+  <div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-color="#94a3b8" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="920" height="430" fill="#ffffff"/>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">UML Deployment Diagram — E-Commerce Web Service</text>
+
+  <!-- Node 1: Client Device -->
+  <g filter="url(#shadow)">
+    <polygon points="30,65 45,50 265,50 250,65" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <polygon points="250,65 265,50 265,375 250,390" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+    <rect x="30" y="65" width="220" height="325" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  </g>
+  <text x="140" y="88" text-anchor="middle" font-size="11" fill="#475569">&lt;&lt;device&gt;&gt;</text>
+  <text x="140" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Client Workstation</text>
+  <line x1="30" y1="118" x2="250" y2="118" stroke="#cbd5e1" stroke-width="1"/>
+
+  <rect x="48" y="136" width="184" height="92" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="140" y="156" text-anchor="middle" font-size="10.5" fill="#1d4ed8">&lt;&lt;artifact&gt;&gt;</text>
+  <text x="140" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Web Browser UI</text>
+  <text x="140" y="194" text-anchor="middle" font-size="10.5" fill="#334155">public/index.html</text>
+  <text x="140" y="210" text-anchor="middle" font-size="10.5" fill="#334155">public/app.js (Fetch API)</text>
+
+  <rect x="48" y="252" width="184" height="92" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="140" y="272" text-anchor="middle" font-size="10.5" fill="#1d4ed8">&lt;&lt;artifact&gt;&gt;</text>
+  <text x="140" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">REST Test Clients</text>
+  <text x="140" y="310" text-anchor="middle" font-size="10.5" fill="#334155">tests/api-test.mjs</text>
+  <text x="140" y="326" text-anchor="middle" font-size="10.5" fill="#334155">curl / Postman</text>
+
+  <!-- Node 2: Application Server -->
+  <g filter="url(#shadow)">
+    <polygon points="340,65 355,50 615,50 600,65" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <polygon points="600,65 615,50 615,375 600,390" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+    <rect x="340" y="65" width="260" height="325" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  </g>
+  <text x="470" y="88" text-anchor="middle" font-size="11" fill="#475569">&lt;&lt;executionEnvironment&gt;&gt;</text>
+  <text x="470" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Node.js v22 Server (:3000)</text>
+  <line x1="340" y1="118" x2="600" y2="118" stroke="#cbd5e1" stroke-width="1"/>
+
+  <rect x="360" y="132" width="220" height="62" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="470" y="150" text-anchor="middle" font-size="10.5" fill="#047857">&lt;&lt;component&gt;&gt;</text>
+  <text x="470" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#064e3b">Express.js HTTP Server</text>
+  <text x="470" y="184" text-anchor="middle" font-size="10.5" fill="#334155">CORS, JSON Parser, Static /public</text>
+
+  <rect x="360" y="208" width="220" height="86" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="470" y="226" text-anchor="middle" font-size="10.5" fill="#047857">&lt;&lt;component&gt;&gt;</text>
+  <text x="470" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#064e3b">REST API Routers</text>
+  <text x="470" y="262" text-anchor="middle" font-size="10.5" fill="#334155">/api/customers, /api/employees</text>
+  <text x="470" y="278" text-anchor="middle" font-size="10.5" fill="#334155">/api/products, /api/orders</text>
+
+  <rect x="360" y="308" width="220" height="64" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="470" y="326" text-anchor="middle" font-size="10.5" fill="#047857">&lt;&lt;component&gt;&gt;</text>
+  <text x="470" y="344" text-anchor="middle" font-size="12" font-weight="700" fill="#064e3b">Mongoose ODM v8.10</text>
+  <text x="470" y="360" text-anchor="middle" font-size="10.5" fill="#334155">Schemas, Validation &amp; Queries</text>
+
+  <!-- Node 3: Database Server -->
+  <g filter="url(#shadow)">
+    <polygon points="680,65 695,50 895,50 880,65" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <polygon points="880,65 895,50 895,375 880,390" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+    <rect x="680" y="65" width="200" height="325" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  </g>
+  <text x="780" y="88" text-anchor="middle" font-size="11" fill="#475569">&lt;&lt;databaseServer&gt;&gt;</text>
+  <text x="780" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">MongoDB 8.2 (:27017)</text>
+  <line x1="680" y1="118" x2="880" y2="118" stroke="#cbd5e1" stroke-width="1"/>
+
+  <rect x="698" y="136" width="164" height="145" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.2"/>
+  <text x="780" y="156" text-anchor="middle" font-size="10.5" fill="#a16207">&lt;&lt;database&gt;&gt;</text>
+  <text x="780" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">ecommerce_db</text>
+  <line x1="712" y1="184" x2="848" y2="184" stroke="#fde047" stroke-width="1"/>
+  <text x="780" y="204" text-anchor="middle" font-size="11" fill="#334155">• customers</text>
+  <text x="780" y="224" text-anchor="middle" font-size="11" fill="#334155">• employees</text>
+  <text x="780" y="244" text-anchor="middle" font-size="11" fill="#334155">• products</text>
+  <text x="780" y="264" text-anchor="middle" font-size="11" fill="#334155">• orders</text>
+
+  <rect x="698" y="302" width="164" height="66" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.2"/>
+  <text x="780" y="322" text-anchor="middle" font-size="10.5" fill="#a16207">&lt;&lt;artifact&gt;&gt;</text>
+  <text x="780" y="340" text-anchor="middle" font-size="11.5" font-weight="700" fill="#713f12">WiredTiger Storage</text>
+  <text x="780" y="356" text-anchor="middle" font-size="10.5" fill="#334155">./data/db</text>
+
+  <!-- Communication Links -->
+  <line x1="250" y1="220" x2="340" y2="220" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="295" y="204" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e293b">HTTP / JSON</text>
+  <text x="295" y="238" text-anchor="middle" font-size="9.5" fill="#475569">REST (:3000)</text>
+
+  <line x1="600" y1="340" x2="680" y2="230" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="640" y="266" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">MongoDB</text>
+  <text x="640" y="279" text-anchor="middle" font-size="9.5" fill="#475569">TCP :27017</text>
+</svg>
+</div>
+
+  <!-- 4. MONGODB DOCUMENT MODEL -->
+  <div class="page-break"></div>
+  <h2>4. MongoDB Document Model</h2>
+  <p>
+    The database <code>ecommerce_db</code> contains four collections: <code>customers</code>, <code>employees</code>,
+    <code>products</code>, and <code>orders</code>. The <code>orders</code> collection uses a hybrid referencing and
+    embedding strategy: it references <code>customers</code> via <code>ObjectId</code> and embeds an array of
+    <code>OrderItem</code> subdocuments, each referencing a <code>Product</code> while capturing a point-in-time snapshot
+    of <code>productName</code> and <code>unitPrice</code> so historical order totals remain accurate even if catalog prices change.
+  </p>
+  <div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#94a3b8" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="920" height="460" fill="#ffffff"/>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">MongoDB Document Model — ecommerce_db</text>
+
+  <!-- Collection 1: customers -->
+  <g filter="url(#cardShadow)">
+    <rect x="30" y="55" width="240" height="175" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+    <rect x="30" y="55" width="240" height="32" rx="8" fill="#2563eb"/>
+    <rect x="30" y="75" width="240" height="12" fill="#2563eb"/>
+    <text x="150" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">customers (Collection)</text>
+  </g>
+  <text x="44" y="108" font-size="11.5" font-weight="700" fill="#0f172a">_id : ObjectId (PK)</text>
+  <text x="44" y="128" font-size="11.5" fill="#334155">name : String (required)</text>
+  <text x="44" y="148" font-size="11.5" fill="#334155">email : String (required, unique)</text>
+  <text x="44" y="168" font-size="11.5" fill="#334155">phone : String</text>
+  <text x="44" y="188" font-size="11.5" fill="#334155">address : String</text>
+  <text x="44" y="210" font-size="10.5" fill="#64748b">createdAt, updatedAt : Date</text>
+
+  <!-- Collection 2: products -->
+  <g filter="url(#cardShadow)">
+    <rect x="30" y="265" width="240" height="175" rx="8" fill="#f8fafc" stroke="#059669" stroke-width="1.5"/>
+    <rect x="30" y="265" width="240" height="32" rx="8" fill="#059669"/>
+    <rect x="30" y="285" width="240" height="12" fill="#059669"/>
+    <text x="150" y="286" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">products (Collection)</text>
+  </g>
+  <text x="44" y="318" font-size="11.5" font-weight="700" fill="#0f172a">_id : ObjectId (PK)</text>
+  <text x="44" y="338" font-size="11.5" fill="#334155">name : String (required)</text>
+  <text x="44" y="358" font-size="11.5" fill="#334155">sku : String (required, unique)</text>
+  <text x="44" y="378" font-size="11.5" fill="#334155">category : String</text>
+  <text x="44" y="398" font-size="11.5" fill="#334155">price : Number (min: 0)</text>
+  <text x="44" y="418" font-size="11.5" fill="#334155">stock : Number (min: 0)</text>
+  <text x="44" y="434" font-size="10.5" fill="#64748b">description : String, timestamps</text>
+
+  <!-- Collection 3: orders -->
+  <g filter="url(#cardShadow)">
+    <rect x="355" y="55" width="290" height="300" rx="8" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect x="355" y="55" width="290" height="32" rx="8" fill="#7c3aed"/>
+    <rect x="355" y="75" width="290" height="12" fill="#7c3aed"/>
+    <text x="500" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">orders (Collection)</text>
+  </g>
+  <text x="370" y="108" font-size="11.5" font-weight="700" fill="#0f172a">_id : ObjectId (PK)</text>
+  <text x="370" y="128" font-size="11.5" font-weight="600" fill="#2563eb">customer : ObjectId (Ref -&gt; customers)</text>
+  <text x="370" y="148" font-size="11.5" fill="#334155">totalAmount : Number (calculated)</text>
+  <text x="370" y="168" font-size="11.5" fill="#334155">status : Enum [pending..cancelled]</text>
+  <text x="370" y="188" font-size="11.5" fill="#334155">notes : String</text>
+
+  <!-- Embedded OrderItem -->
+  <rect x="370" y="205" width="260" height="118" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="4 2" stroke-width="1.2"/>
+  <text x="382" y="224" font-size="11.5" font-weight="700" fill="#5b21b6">items : [OrderItem] (Embedded)</text>
+  <text x="382" y="244" font-size="11" font-weight="600" fill="#059669">product : ObjectId (Ref -&gt; products)</text>
+  <text x="382" y="262" font-size="11" fill="#334155">productName : String (snapshot)</text>
+  <text x="382" y="280" font-size="11" fill="#334155">quantity : Number (min: 1)</text>
+  <text x="382" y="298" font-size="11" fill="#334155">unitPrice : Number, subtotal : Number</text>
+  <text x="370" y="342" font-size="10.5" fill="#64748b">createdAt, updatedAt : Date</text>
+
+  <!-- Collection 4: employees -->
+  <g filter="url(#cardShadow)">
+    <rect x="690" y="55" width="205" height="195" rx="8" fill="#f8fafc" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="690" y="55" width="205" height="32" rx="8" fill="#d97706"/>
+    <rect x="690" y="75" width="205" height="12" fill="#d97706"/>
+    <text x="792" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">employees (Collection)</text>
+  </g>
+  <text x="704" y="108" font-size="11.5" font-weight="700" fill="#0f172a">_id : ObjectId (PK)</text>
+  <text x="704" y="128" font-size="11.5" fill="#334155">name : String (required)</text>
+  <text x="704" y="148" font-size="11.5" fill="#334155">email : String (unique)</text>
+  <text x="704" y="168" font-size="11.5" fill="#334155">role : Enum [admin, manager,</text>
+  <text x="716" y="184" font-size="11" fill="#334155">sales, warehouse, support]</text>
+  <text x="704" y="204" font-size="11.5" fill="#334155">department : String</text>
+  <text x="704" y="224" font-size="11.5" fill="#334155">salary : Number, isActive : Bool</text>
+  <text x="704" y="240" font-size="10.5" fill="#64748b">createdAt, updatedAt : Date</text>
+
+  <!-- Reference Arrows -->
+  <path d="M 355 124 L 270 124" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="312" y="116" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2563eb">N : 1</text>
+
+  <path d="M 370 240 L 315 240 L 315 315 L 270 315" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="312" y="232" text-anchor="middle" font-size="10.5" font-weight="600" fill="#059669">N : M</text>
+</svg>
+</div>
+
+  <!-- 5. API ENDPOINTS -->
+  <h2>5. Description of API Endpoints</h2>
+  <table class="api-table">
+    <thead>
+      <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Status Codes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/api/health</code></td><td>Health check returning service status and timestamp</td><td>200</td></tr>
+      <tr><td>GET</td><td><code>/api/customers</code></td><td>List all customers sorted by creation date</td><td>200, 500</td></tr>
+      <tr><td>GET</td><td><code>/api/customers/:id</code></td><td>Retrieve a single customer record by ID</td><td>200, 400, 404</td></tr>
+      <tr><td>POST</td><td><code>/api/customers</code></td><td>Create a new customer record</td><td>201, 400, 409</td></tr>
+      <tr><td>PUT</td><td><code>/api/customers/:id</code></td><td>Update customer contact/address fields</td><td>200, 400, 404, 409</td></tr>
+      <tr><td>DELETE</td><td><code>/api/customers/:id</code></td><td>Delete a customer record</td><td>200, 400, 404</td></tr>
+      <tr><td>GET</td><td><code>/api/employees</code></td><td>List employees (optional <code>?role=</code> filter)</td><td>200, 500</td></tr>
+      <tr><td>POST</td><td><code>/api/employees</code></td><td>Add a new employee with role and department</td><td>201, 400, 409</td></tr>
+      <tr><td>PUT</td><td><code>/api/employees/:id</code></td><td>Update full employee details</td><td>200, 400, 404</td></tr>
+      <tr><td>PATCH</td><td><code>/api/employees/:id/role</code></td><td>Update employee role, department, or active flag</td><td>200, 400, 404</td></tr>
+      <tr><td>DELETE</td><td><code>/api/employees/:id</code></td><td>Remove an employee record</td><td>200, 400, 404</td></tr>
+      <tr><td>GET</td><td><code>/api/products</code></td><td>List products (optional <code>?category=</code> filter)</td><td>200, 500</td></tr>
+      <tr><td>POST</td><td><code>/api/products</code></td><td>Add a new product to the catalog</td><td>201, 400, 409</td></tr>
+      <tr><td>PUT</td><td><code>/api/products/:id</code></td><td>Update product information</td><td>200, 400, 404</td></tr>
+      <tr><td>PATCH</td><td><code>/api/products/:id/inventory</code></td><td>Set exact <code>stock</code> or adjust by <code>delta</code></td><td>200, 400, 404</td></tr>
+      <tr><td>DELETE</td><td><code>/api/products/:id</code></td><td>Delete a product from the catalog</td><td>200, 400, 404</td></tr>
+      <tr><td>GET</td><td><code>/api/orders</code></td><td>List all orders with populated customer &amp; product data</td><td>200, 500</td></tr>
+      <tr><td>GET</td><td><code>/api/orders/:id</code></td><td>View detailed order breakdown and total amount</td><td>200, 400, 404</td></tr>
+      <tr><td>POST</td><td><code>/api/orders</code></td><td>Place order: verify customer/stock, deduct inventory, compute total</td><td>201, 400, 404</td></tr>
+      <tr><td>PATCH</td><td><code>/api/orders/:id/status</code></td><td>Update order lifecycle status</td><td>200, 400, 404</td></tr>
+      <tr><td>DELETE</td><td><code>/api/orders/:id</code></td><td>Delete an order record</td><td>200, 400, 404</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 6. DESIGN & IMPLEMENTATION NOTES -->
+  <h2>6. Design and Implementation Notes</h2>
+  <ul>
+    <li><strong>Server-Side Order Calculation &amp; Stock Integrity:</strong> In <code>routes/orderRoutes.js</code>, <code>POST /api/orders</code> validates the customer and checks every requested product's stock <em>before</em> deducting any inventory. Line-item subtotals and <code>totalAmount</code> are calculated strictly on the server using catalog prices to prevent client-side tampering.</li>
+    <li><strong>Centralized Error Handling:</strong> <code>utils/handleError.js</code> maps Mongoose <code>ValidationError</code> and <code>CastError</code> to HTTP <code>400</code>, duplicate key errors (code <code>11000</code> on unique emails/SKUs) to HTTP <code>409</code>, and unexpected failures to HTTP <code>500</code>.</li>
+    <li><strong>Frontend Testing Console:</strong> <code>public/index.html</code> and <code>public/app.js</code> provide a single-page interface with tabs for Customers, Employees, Products, and Orders, plus a live JSON response inspector showing the HTTP method, URL, status code, and payload.</li>
+    <li><strong>Automated Verification:</strong> Running <code>npm test</code> (<code>tests/api-test.mjs</code>) against the live Express + MongoDB instance executed 14 end-to-end assertions (CRUD, role updates, inventory adjustment, order placement, stock deduction, insufficient-stock <code>400</code> rejection, and <code>404</code> verification after deletion), all passing.</li>
+  </ul>
+
+  <!-- 7. CONCLUSION -->
+  <h2>7. Conclusion</h2>
+  <p>
+    The implemented Node.js and MongoDB e-commerce web service fulfills all functional and architectural requirements
+    of Assignment 2. Separating Mongoose schemas, Express route handlers, centralized error mapping, and the static
+    testing UI yields a clean, maintainable codebase that accurately models e-commerce workflows—particularly
+    linking customers and products into orders with reliable server-side total calculation and inventory updates.
+  </p>
+
+  <!-- 8. ANNEX: SOURCE CODE -->
+  <div class="page-break"></div>
+  <h2>8. Annex — Git Repository &amp; Source Code</h2>
+  <p><strong>Git Repository:</strong> <code>https://github.com/timurkarabalin2006-hub/ecommerce-system</code></p>
+  
+    <div class="code-block">
+      <h4>server.js</h4>
+      <pre><code>require('dotenv').config();
+const path = require('path');
+const express = require('express');
+const cors = require('cors');
+const morgan = require('morgan');
+const connectDB = require('./config/db');
+
+const customerRoutes = require('./routes/customerRoutes');
+const employeeRoutes = require('./routes/employeeRoutes');
+const productRoutes = require('./routes/productRoutes');
+const orderRoutes = require('./routes/orderRoutes');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(morgan('dev'));
+
+// Serve static testing frontend
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Health check endpoint
+app.get('/api/health', (req, res) =&gt; {
+  res.status(200).json({
+    status: 'ok',
+    service: 'E-Commerce Web Service',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// REST API routes
+app.use('/api/customers', customerRoutes);
+app.use('/api/employees', employeeRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/orders', orderRoutes);
+
+// Fallback for unknown API routes
+app.use('/api', (req, res) =&gt; {
+  res.status(404).json({ error: `Route ${req.method} ${req.originalUrl} not found` });
+});
+
+// Connect to MongoDB and start HTTP server
+connectDB().then(() =&gt; {
+  app.listen(PORT, () =&gt; {
+    console.log(`E-Commerce server running at http://localhost:${PORT}`);
+  });
+});
+</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>config/db.js</h4>
+      <pre><code>const mongoose = require('mongoose');
+
+/**
+ * Establishes a connection to MongoDB using Mongoose.
+ * Uses MONGODB_URI from environment variables or falls back to local default.
+ */
+async function connectDB() {
+  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/ecommerce_db';
+  try {
+    const conn = await mongoose.connect(uri);
+    console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
+  } catch (error) {
+    console.error(`MongoDB connection error: ${error.message}`);
+    process.exit(1);
+  }
+}
+
+module.exports = connectDB;
+</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>utils/handleError.js</h4>
+      <pre><code>/**
+ * Centralized Mongoose/Express error handler for route handlers.
+ * Maps validation, cast, and duplicate-key errors to appropriate HTTP status codes.
+ */
+function handleError(res, error) {
+  if (error.name === 'ValidationError') {
+    const details = Object.values(error.errors).map((e) =&gt; e.message);
+    return res.status(400).json({ error: 'Validation failed', details });
+  }
+  if (error.name === 'CastError') {
+    return res.status(400).json({ error: 'Invalid ID format' });
+  }
+  if (error.code === 11000) {
+    const field = Object.keys(error.keyPattern || {})[0] || 'field';
+    return res.status(409).json({ error: `Duplicate value for ${field}` });
+  }
+  console.error(error);
+  return res.status(500).json({ error: 'Internal server error' });
+}
+
+module.exports = handleError;
+</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>models/Customer.js</h4>
+      <pre><code>const mongoose = require('mongoose');
+
+/**
+ * Customer Schema
+ * Stores customer contact and shipping details.
+ */
+const customerSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: [true, 'Customer name is required'],
+      trim: true,
+    },
+    email: {
+      type: String,
+      required: [true, 'Customer email is required'],
+      unique: true,
+      lowercase: true,
+      trim: true,
+      match: [/^\S+@\S+\.\S+$/, 'Please provide a valid email address'],
+    },
+    phone: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    address: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model('Customer', customerSchema);
+</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>models/Employee.js</h4>
+      <pre><code>const mongoose = require('mongoose');
+
+/**
+ * Employee Schema
+ * Manages store staff, their roles, departments, and active status.
+ */
+const employeeSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: [true, 'Employee name is required'],
+      trim: true,
+    },
+    email: {
+      type: String,
+      required: [true, 'Employee email is required'],
+      unique: true,
+      lowercase: true,
+      trim: true,
+      match: [/^\S+@\S+\.\S+$/, 'Please provide a valid email address'],
+    },
+    role: {
+      type: String,
+      required: [true, 'Employee role is required'],
+      enum: ['admin', 'manager', 'sales', 'warehouse', 'support'],
+      default: 'sales',
+    },
+    department: {
+      type: String,
+      trim: true,
+      default: 'General',
+    },
+    salary: {
+      type: Number,
+      min: [0, 'Salary cannot be negative'],
+      default: 0,
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model('Employee', employeeSchema);
+</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>models/Product.js</h4>
+      <pre><code>const mongoose = require('mongoose');
+
+/**
+ * Product Schema
+ * Represents catalog items and their current inventory stock.
+ */
+const productSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: [true, 'Product name is required'],
+      trim: true,
+    },
+    sku: {
+      type: String,
+      required: [true, 'SKU is required'],
+      unique: true,
+      uppercase: true,
+      trim: true,
+    },
+    category: {
+      type: String,
+      trim: true,
+      default: 'General',
+    },
+    price: {
+      type: Number,
+      required: [true, 'Product price is required'],
+      min: [0, 'Price cannot be negative'],
+    },
+    stock: {
+      type: Number,
+      required: [true, 'Stock quantity is required'],
+      min: [0, 'Stock cannot be negative'],
+      default: 0,
+    },
+    description: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model('Product', productSchema);
+</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>models/Order.js</h4>
+      <pre><code>const mongoose = require('mongoose');
+
+/**
+ * OrderItem Subdocument Schema
+ * Captures a snapshot of the product price and name at order placement time.
+ */
+const orderItemSchema = new mongoose.Schema(
+  {
+    product: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Product',
+      required: [true, 'Product reference is required'],
+    },
+    productName: {
+      type: String,
+      required: true,
+    },
+    quantity: {
+      type: Number,
+      required: [true, 'Quantity is required'],
+      min: [1, 'Quantity must be at least 1'],
+    },
+    unitPrice: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    subtotal: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+  },
+  { _id: false }
+);
+
+/**
+ * Order Schema
+ * Links a customer to one or more purchased products with server-calculated totals.
+ */
+const orderSchema = new mongoose.Schema(
+  {
+    customer: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Customer',
+      required: [true, 'Customer reference is required'],
+    },
+    items: {
+      type: [orderItemSchema],
+      validate: {
+        validator: (arr) =&gt; Array.isArray(arr) &amp;&amp; arr.length &gt; 0,
+        message: 'Order must contain at least one item',
+      },
+    },
+    totalAmount: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    status: {
+      type: String,
+      enum: ['pending', 'processing', 'shipped', 'delivered', 'cancelled'],
+      default: 'pending',
+    },
+    notes: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model('Order', orderSchema);
+</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>routes/customerRoutes.js</h4>
+      <pre><code>const express = require('express');
+const Customer = require('../models/Customer');
+const handleError = require('../utils/handleError');
+
+const router = express.Router();
+
+// GET /api/customers - List all customers
+router.get('/', async (req, res) =&gt; {
+  try {
+    const customers = await Customer.find().sort({ createdAt: -1 });
+    res.status(200).json(customers);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// GET /api/customers/:id - View a single customer by ID
+router.get('/:id', async (req, res) =&gt; {
+  try {
+    const customer = await Customer.findById(req.params.id);
+    if (!customer) {
+      return res.status(404).json({ error: 'Customer not found' });
+    }
+    res.status(200).json(customer);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// POST /api/customers - Add a new customer
+router.post('/', async (req, res) =&gt; {
+  try {
+    const customer = await Customer.create(req.body);
+    res.status(201).json(customer);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// PUT /api/customers/:id - Update customer details
+router.put('/:id', async (req, res) =&gt; {
+  try {
+    const customer = await Customer.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
+    if (!customer) {
+      return res.status(404).json({ error: 'Customer not found' });
+    }
+    res.status(200).json(customer);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// DELETE /api/customers/:id - Delete a customer record
+router.delete('/:id', async (req, res) =&gt; {
+  try {
+    const customer = await Customer.findByIdAndDelete(req.params.id);
+    if (!customer) {
+      return res.status(404).json({ error: 'Customer not found' });
+    }
+    res.status(200).json({ message: 'Customer deleted successfully', customer });
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+module.exports = router;
+</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>routes/employeeRoutes.js</h4>
+      <pre><code>const express = require('express');
+const Employee = require('../models/Employee');
+const handleError = require('../utils/handleError');
+
+const router = express.Router();
+
+// GET /api/employees - List all employees (supports ?role=... filter)
+router.get('/', async (req, res) =&gt; {
+  try {
+    const filter = req.query.role ? { role: req.query.role } : {};
+    const employees = await Employee.find(filter).sort({ createdAt: -1 });
+    res.status(200).json(employees);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// GET /api/employees/:id - View a single employee
+router.get('/:id', async (req, res) =&gt; {
+  try {
+    const employee = await Employee.findById(req.params.id);
+    if (!employee) {
+      return res.status(404).json({ error: 'Employee not found' });
+    }
+    res.status(200).json(employee);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// POST /api/employees - Add a new employee
+router.post('/', async (req, res) =&gt; {
+  try {
+    const employee = await Employee.create(req.body);
+    res.status(201).json(employee);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// PUT /api/employees/:id - Update employee details
+router.put('/:id', async (req, res) =&gt; {
+  try {
+    const employee = await Employee.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
+    if (!employee) {
+      return res.status(404).json({ error: 'Employee not found' });
+    }
+    res.status(200).json(employee);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// PATCH /api/employees/:id/role - Update employee role/department
+router.patch('/:id/role', async (req, res) =&gt; {
+  try {
+    const { role, department, isActive } = req.body;
+    const updates = {};
+    if (role !== undefined) updates.role = role;
+    if (department !== undefined) updates.department = department;
+    if (isActive !== undefined) updates.isActive = isActive;
+
+    const employee = await Employee.findByIdAndUpdate(req.params.id, updates, {
+      new: true,
+      runValidators: true,
+    });
+    if (!employee) {
+      return res.status(404).json({ error: 'Employee not found' });
+    }
+    res.status(200).json(employee);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// DELETE /api/employees/:id - Remove an employee
+router.delete('/:id', async (req, res) =&gt; {
+  try {
+    const employee = await Employee.findByIdAndDelete(req.params.id);
+    if (!employee) {
+      return res.status(404).json({ error: 'Employee not found' });
+    }
+    res.status(200).json({ message: 'Employee deleted successfully', employee });
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+module.exports = router;
+</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>routes/productRoutes.js</h4>
+      <pre><code>const express = require('express');
+const Product = require('../models/Product');
+const handleError = require('../utils/handleError');
+
+const router = express.Router();
+
+// GET /api/products - List all products (supports ?category=... filter)
+router.get('/', async (req, res) =&gt; {
+  try {
+    const filter = req.query.category ? { category: req.query.category } : {};
+    const products = await Product.find(filter).sort({ createdAt: -1 });
+    res.status(200).json(products);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// GET /api/products/:id - View a single product
+router.get('/:id', async (req, res) =&gt; {
+  try {
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+    res.status(200).json(product);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// POST /api/products - Add a new product
+router.post('/', async (req, res) =&gt; {
+  try {
+    const product = await Product.create(req.body);
+    res.status(201).json(product);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// PUT /api/products/:id - Update product fields
+router.put('/:id', async (req, res) =&gt; {
+  try {
+    const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+    res.status(200).json(product);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// PATCH /api/products/:id/inventory - Set exact stock or adjust by delta
+router.patch('/:id/inventory', async (req, res) =&gt; {
+  try {
+    const { stock, delta } = req.body;
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+
+    if (typeof stock === 'number') {
+      if (stock &lt; 0) {
+        return res.status(400).json({ error: 'Stock cannot be negative' });
+      }
+      product.stock = stock;
+    } else if (typeof delta === 'number') {
+      const nextStock = product.stock + delta;
+      if (nextStock &lt; 0) {
+        return res.status(400).json({ error: 'Insufficient stock for adjustment' });
+      }
+      product.stock = nextStock;
+    } else {
+      return res.status(400).json({ error: 'Provide either numeric stock or delta' });
+    }
+
+    await product.save();
+    res.status(200).json(product);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// DELETE /api/products/:id - Remove a product
+router.delete('/:id', async (req, res) =&gt; {
+  try {
+    const product = await Product.findByIdAndDelete(req.params.id);
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+    res.status(200).json({ message: 'Product deleted successfully', product });
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+module.exports = router;
+</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>routes/orderRoutes.js</h4>
+      <pre><code>const express = require('express');
+const Order = require('../models/Order');
+const Customer = require('../models/Customer');
+const Product = require('../models/Product');
+const handleError = require('../utils/handleError');
+
+const router = express.Router();
+
+// GET /api/orders - List all orders with populated customer &amp; product info
+router.get('/', async (req, res) =&gt; {
+  try {
+    const orders = await Order.find()
+      .populate('customer', 'name email phone')
+      .populate('items.product', 'name sku price')
+      .sort({ createdAt: -1 });
+    res.status(200).json(orders);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// GET /api/orders/:id - View order details and calculated totals
+router.get('/:id', async (req, res) =&gt; {
+  try {
+    const order = await Order.findById(req.params.id)
+      .populate('customer', 'name email phone address')
+      .populate('items.product', 'name sku category price');
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found' });
+    }
+    res.status(200).json(order);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// POST /api/orders - Place a new order linked to a customer and products
+router.post('/', async (req, res) =&gt; {
+  try {
+    const customerId = req.body.customerId || req.body.customer;
+    const { items, notes } = req.body;
+
+    if (!customerId) {
+      return res.status(400).json({ error: 'customerId is required' });
+    }
+    if (!Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({ error: 'items must be a non-empty array' });
+    }
+
+    const customer = await Customer.findById(customerId);
+    if (!customer) {
+      return res.status(404).json({ error: 'Customer not found' });
+    }
+
+    const resolvedItems = [];
+    const productsToUpdate = [];
+    let totalAmount = 0;
+
+    // Validate all products and stock before mutating inventory
+    for (const entry of items) {
+      const productId = entry.productId || entry.product;
+      const quantity = Number(entry.quantity);
+
+      if (!productId || !Number.isInteger(quantity) || quantity &lt; 1) {
+        return res.status(400).json({
+          error: 'Each item requires a valid productId and integer quantity &gt;= 1',
+        });
+      }
+
+      const product = await Product.findById(productId);
+      if (!product) {
+        return res.status(404).json({ error: `Product not found: ${productId}` });
+      }
+      if (product.stock &lt; quantity) {
+        return res.status(400).json({
+          error: `Insufficient stock for ${product.name} (available: ${product.stock}, requested: ${quantity})`,
+        });
+      }
+
+      const subtotal = Number((product.price * quantity).toFixed(2));
+      totalAmount = Number((totalAmount + subtotal).toFixed(2));
+
+      resolvedItems.push({
+        product: product._id,
+        productName: product.name,
+        quantity,
+        unitPrice: product.price,
+        subtotal,
+      });
+      productsToUpdate.push({ product, quantity });
+    }
+
+    // Deduct stock for each ordered product
+    for (const { product, quantity } of productsToUpdate) {
+      product.stock -= quantity;
+      await product.save();
+    }
+
+    const order = await Order.create({
+      customer: customer._id,
+      items: resolvedItems,
+      totalAmount,
+      notes: notes || '',
+    });
+
+    const populatedOrder = await Order.findById(order._id)
+      .populate('customer', 'name email phone')
+      .populate('items.product', 'name sku price');
+
+    res.status(201).json(populatedOrder);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// PATCH /api/orders/:id/status - Update order status
+router.patch('/:id/status', async (req, res) =&gt; {
+  try {
+    const { status } = req.body;
+    const order = await Order.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true, runValidators: true }
+    )
+      .populate('customer', 'name email phone')
+      .populate('items.product', 'name sku price');
+
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found' });
+    }
+    res.status(200).json(order);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// DELETE /api/orders/:id - Delete an order
+router.delete('/:id', async (req, res) =&gt; {
+  try {
+    const order = await Order.findByIdAndDelete(req.params.id);
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found' });
+    }
+    res.status(200).json({ message: 'Order deleted successfully', order });
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+module.exports = router;
+</code></pre>
+    </div>
+
+</body>
+</html>
