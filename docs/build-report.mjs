@@ -394,9 +394,13 @@ const html = `<!DOCTYPE html>
     <li><strong>REST API Testing:</strong> Verified via the web UI (<code>http://localhost:3000</code>) and automated <code>tests/api-test.mjs</code> (14/14 assertions passing against MongoDB Atlas).</li>
   </ul>
 
-  <h2>2.7 Source Code (Annex)</h2>
+  <h2>2.7 Git Repository</h2>
+  <p>
+    The complete source code—including the Node.js/Express backend, Mongoose schemas, REST API routes,
+    web testing interface (<code>public/</code>), automated API tests (<code>tests/api-test.mjs</code>),
+    and draw.io diagrams—is hosted in the following Git repository:
+  </p>
   <p><strong>Git Repository:</strong> <code>https://github.com/timurkarabalin2006-hub/ecommerce-system</code></p>
-  ${annexHtml}
 
   <div class="conclusion-divider">
     <h2>2.8 Conclusion</h2>
