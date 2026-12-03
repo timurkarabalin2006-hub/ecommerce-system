@@ -23,6 +23,10 @@ Node.js + Express + MongoDB Atlas RESTful web service with a lightweight HTML/JS
    npm test
    ```
 
+## Testing Environment
+- **Web Browser:** Tested in **Yandex Browser** (Chromium-based) at `http://localhost:3000`
+- **Automated REST Client:** `tests/api-test.mjs` (Node.js `fetch` + `assert`)
+
 ## REST API Endpoints
 - `GET /api/health` — Service health check
 - `GET/POST /api/customers`, `GET/PUT/DELETE /api/customers/:id`
